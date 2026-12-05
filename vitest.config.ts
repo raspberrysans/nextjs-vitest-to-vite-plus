@@ -7,7 +7,8 @@ export default defineConfig({
   },
   // tsconfig sets jsx: "preserve" because Next owns the real transform,
   // so component tests need the automatic runtime from somewhere.
-  esbuild: { jsx: "automatic" },
+  // Vite 8 (under Vitest 4) transforms with Oxc and ignores `esbuild`.
+  oxc: { jsx: { runtime: "automatic" } },
   test: {
     environment: "node",
   },
