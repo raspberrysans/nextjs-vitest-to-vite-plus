@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { buildSrt, srtTime } from "./subtitleConverters";
 
 describe("srtTime", () => {
@@ -17,6 +17,8 @@ describe("buildSrt", () => {
       { start: 0, end: 1.5, text: "Hello" },
       { start: 1.5, end: 3, text: "world" },
     ]);
-    expect(srt).toBe("1\n00:00:00,000 --> 00:00:01,500\nHello\n\n2\n00:00:01,500 --> 00:00:03,000\nworld\n");
+    expect(srt).toBe(
+      "1\n00:00:00,000 --> 00:00:01,500\nHello\n\n2\n00:00:01,500 --> 00:00:03,000\nworld\n",
+    );
   });
 });
