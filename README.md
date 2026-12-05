@@ -10,19 +10,19 @@ private.
 
 ## The steps
 
-| Commit | What changes |
-|---|---|
-| `Baseline` | Next.js 15, Vitest 3, ESLint 9 |
-| `Step 0` | Vitest 3 → 4. `.tsx` tests fail until `esbuild: { jsx }` becomes `oxc: { jsx: { runtime } }` |
-| `Step 1` | `vp migrate` output, **committed unedited** so you can see exactly what it does |
-| `Step 2` | The four hand fixes: one config file, `env.browser` instead of 1,100 globals, restored `ignores`, scripts and CI |
+| Commit     | What changes                                                                                                     |
+| ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| `Baseline` | Next.js 15, Vitest 3, ESLint 9                                                                                   |
+| `Step 0`   | Vitest 3 → 4. `.tsx` tests fail until `esbuild: { jsx }` becomes `oxc: { jsx: { runtime } }`                     |
+| `Step 1`   | `vp migrate` output, **committed unedited** so you can see exactly what it does                                  |
+| `Step 2`   | The four hand fixes: one config file, `env.browser` instead of 1,100 globals, restored `ignores`, scripts and CI |
 
 Compare any two steps:
 
 ```sh
 git log --oneline
-git diff HEAD~2 HEAD~1 -- vite.config.ts   # what vp migrate generated
-git diff HEAD~1 HEAD                       # what I fixed by hand
+git diff step-0 step-1                     # what vp migrate generated
+git diff step-1 step-2                     # what I fixed by hand
 ```
 
 Step 3 in the post (formatting the whole repo with `vp fmt`) has nothing to change here,
