@@ -1,7 +1,6 @@
 # Next.js + Vitest → Vite+
 
-A small Next.js 15 app that reproduces, one commit per step, the migration described in
-[Migrating a production Next.js app to Vite+: a field guide](POST_URL).
+A small Next.js 15 app that reproduces, one commit per step, the migration described in the article I submitted
 
 It has the same setup as the production app the post is about: ESLint through `next lint`,
 Vitest with a separate `vitest.config.ts`, `"jsx": "preserve"` in tsconfig, `globals.browser`
